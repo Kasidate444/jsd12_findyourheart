@@ -10,4 +10,4 @@ using prompt-sync library
 -check hat
 -check hole
 
-static
+static? สร้างแผนที่แบบสุ่ม

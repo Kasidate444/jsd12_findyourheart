@@ -71,7 +71,7 @@ class Field {
     }
   }
 
-  // เช็คว่าอยู่นอกขอบแผนที่หรือไม่
+  // check still staying in the game area
   isInBounds() {
     return (
       this.currRow >= 0 &&
@@ -80,11 +80,11 @@ class Field {
       this.currCol < this.field[0].length
     );
   }
-
+  // check staying at hat or not >>>> win
   isHat() {
     return this.field[this.currRow][this.currCol] === hat;
   }
-
+  // check staying at hole or not >>>> lose
   isHole() {
     return this.field[this.currRow][this.currCol] === hole;
   }
@@ -112,13 +112,11 @@ class Field {
   }
 }
 
-// --- วิธีการรันเกม ---
-
-// 1. สร้างแผนที่สุ่มขนาด w x h โดยมีหลุม 20%
+// 3. สร้างแผนที่สุ่มขนาด w x h โดยมีหลุม 20%
 const myFieldLayout = Field.generateField(5, 5, 0.2);
 
-// 2. สร้าง Instance จาก Class Field
+// 2. Instance จาก Class Field
 const myField = new Field(myFieldLayout);
 
-// 3. เริ่มเกม
+// 1. starting here
 myField.playGame();
